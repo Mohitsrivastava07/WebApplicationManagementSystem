@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Room Reservation Form</title>
+
+    <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet">
+</head>
+
+<body class="bg-light">
+<div class="container mt-5 mb-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white text-center">
+            <h3>Room Reservation Form</h3>
+        </div>
+        <div class="card-body">
+            <form method="post" action="submitForm" id="regForm">
+
+                <!-- Person Name -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Person
+                        Name</label>
+                    <input type="text"
+                           class="form-control"
+                           pattern = "[A-Za-z ]+"
+                           title = "Person name is always be alphabetics"
+                           id="name"
+                           name="personName"
+                           required>
+                </div>
+
+                <!-- Room Number -->
+                <div class="mb-3">
+                    <label for="roomNumber" class="form-label">Room Number</label>
+                    <select class="form-select" id="roomNumber" name="roomNumber" required>
+                        <option value="">-- Select Room Number --</option>
+                        <option value="101">101</option>
+                        <option value="102">102</option>
+                        <option value="103">103</option>
+                        <option value="201">201</option>
+                        <option value="202">202</option>
+                        <option value="203">203</option>
+                    </select>
+                </div>
+
+                <!-- Room Categories -->
+                <div class="mb-3">
+                    <label for="month" class="form-label">Room Categories</label>
+                    <select class="form-select" id="roomCategories" name="roomCategories" onchange="setPrice()" required>
+                        <option value="">-- Select Room Categories --</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Deluxe">Deluxe</option>
+                        <option value="Suite">Suite</option>
+                    </select>
+                </div>
+
+                <!-- Room Type -->
+                <div class="mb-3">
+                    <label for="month" class="form-label">Room Type</label>
+                    <select class="form-select" id="roomType" name="roomType" onchange="setPrice()" required>
+                        <option value="">-- Select Room Type --</option>
+                        <option value="AC">AC</option>
+                        <option value="NON_AC">NON_AC</option>
+                    </select>
+                </div>
+
+                <!-- Room Price -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Room
+                        Price</label>
+                    <input type="number"
+                           class="form-control"
+                           id="roomPrice"
+                           name="roomPrice"
+                           readonly
+                           required>
+                </div>
+
+                <!-- Email -->
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email
+                        Id</label>
+                    <input type="email"
+                           class="form-control"
+                           pattern="^[A-Za-z0-9._%+-]+@gmail\.com$"
+                           title = "Email Id must endswith '@gmail.com'"
+                           id="email"
+                           name="emailId"
+                           required>
+                </div>
+
+                <!-- Mobile -->
+                <div class="mb-3">
+                    <label for="mobileNumber" class="form-label">Person
+                        Mobile Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           id="mobileNumber"
+                           name="mobileNumber"
+                           pattern="[6-9][0-9]{9}"
+                           title="Mobile number must start with 6-9 and be 10 digits"
+                           maxlength="10"
+                           required>
+                </div>
+
+                <!-- Aadhar Number -->
+                <div class="mb-3">
+                    <label for="mobileNumber" class="form-label">Person
+                        Aadhar Number</label>
+                    <input type="tel"
+                           class="form-control"
+                           id="aadharNumber"
+                           name="aadharNumber"
+                           pattern="[1-9][0-9]{11}"
+                           title="Aadhar number must start with 1-9 and be 12 digits"
+                           maxlength="12"
+                           required>
+                </div>
+
+                <!-- Why Reserve Room -->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Why Reserve
+                        Room</label>
+                    <input type="text"
+                           class="form-control"
+                           id="whyReserveRoom"
+                           name="whyReserveRoom"
+                           required>
+                </div>
+
+                <!-- Address -->
+                <div class="mb-3">
+                    <label for="address"
+                           class="form-label">Address</label>
+
+                    <textarea class="form-control"
+                              id="address"
+                              name="address"
+                              rows="3"
+                              required></textarea>
+                </div>
+
+                <!-- Starting room date-->
+                <div class="mb-3">
+                    <label for="name" class="form-label">Start Room
+                        Book Date</label>
+                    <input type="date"
+                           class="form-control"
+                           id="startRoomBookDate"
+                           name="startRoomBookDate"
+                           required>
+                </div>
+
+                <!-- Ending room date-->
+                <div class="mb-3">
+                    <label for="name" class="form-label">End Room
+                        Book Date</label>
+                    <input type="date"
+                           class="form-control"
+                           id="endRoomBookDate"
+                           name="endRoomBookDate"
+                           required>
+                </div>
+
+                <!-- Which Month -->
+                <div class="mb-3">
+                    <label for="month" class="form-label">Which Month</label>
+                    <select class="form-select" id="month" name="whichMonth" required>
+                        <option value="">-- Select Month --</option>
+                        <option value="January">January</option>
+                        <option value="February">February</option>
+                        <option value="March">March</option>
+                        <option value="April">April</option>
+                        <option value="May">May</option>
+                        <option value="June">June</option>
+                        <option value="July">July</option>
+                        <option value="August">August</option>
+                        <option value="September">September</option>
+                        <option value="October">October</option>
+                        <option value="November">November</option>
+                        <option value="December">December</option>
+                    </select>
+                </div>
+
+                <!-- Payment Methods -->
+                <div class="mb-3">
+                    <label class="form-label d-block">Payment Methods</label>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="paymentMethods"
+                               id="online"
+                               value="Online"
+                               required>
+
+                        <label class="form-check-label" for="online">
+                            Online
+                        </label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="paymentMethods"
+                               id="offline"
+                               value="Offline">
+
+                        <label class="form-check-label" for="offline">
+                            Offline
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Payment Status -->
+                <div class="mb-3">
+                    <label class="form-label d-block">Payment Status</label>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="paymentStatus"
+                               id="paid"
+                               value="Paid"
+                               required>
+
+                        <label class="form-check-label" for="paid">
+                            Paid
+                        </label>
+                    </div>
+
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input"
+                               type="radio"
+                               name="paymentStatus"
+                               id="unpaid"
+                               value="Unpaid">
+
+                        <label class="form-check-label" for="unpaid">
+                            Unpaid
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Terms -->
+                <div class="form-check mb-4">
+                    <input class="form-check-input"
+                           type="checkbox"
+                           id="agree"
+                           name="agree"
+                           required>
+
+                    <label class="form-check-label" for="agree">
+                        I confirm that all the above information is
+                        correct.
+                    </label>
+                </div>
+
+                <!-- Submit -->
+                <div class="text-center">
+                    <button class="btn btn-primary px-5" type="submit" id="submitbtn">
+                        Submit
+                    </button>
+                </div>
+            </form>
+            <br>
+        </div>
+    </div>
+
+    <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+        function setPrice() {
+            let roomCategories = document.getElementById("roomCategories").value;
+            let roomType = document.getElementById("roomType").value;
+            let roomPrice = document.getElementById("roomPrice");
+
+            if (roomCategories === "Standard" && roomType === "AC") {
+                roomPrice.value = 4200;
+            } else if (roomCategories === "Deluxe" && roomType === "AC") {
+                roomPrice.value = 5200;
+            } else if (roomCategories === "Suite" && roomType === "AC") {
+                roomPrice.value = 6000;
+            } else if (roomCategories === "Standard" && roomType === "NON_AC") {
+                roomPrice.value = 3700;
+            } else if (roomCategories === "Deluxe" && roomType === "NON_AC") {
+                roomPrice.value = 4700;
+            } else if (roomCategories === "Suite" && roomType === "NON_AC") {
+                roomPrice.value = 5600;
+            } else {
+                roomPrice.value = "";
+            }
+        }
+    </script>
+
+</div>
+</body>
+</html>
